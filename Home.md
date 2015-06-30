@@ -60,6 +60,7 @@ VivideLight openProfile: (VivideLight profiles second).
 ```
 
 # Export GUI Scripts
+Make sure to only run this when `ModuleSystem` is the active profile! Otherwise you will export all Vivide script too.
 ``` smalltalk
 ModuleSystemView removeFromSystem.
 ViProfile active createArchiveNamed: 'ModuleSystemView' inCategory: #'ModuleSystem-Scripts'.
