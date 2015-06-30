@@ -58,3 +58,10 @@ ModuleSystemView merge.
 VivideLight openProfile: (VivideLight profiles second).
 #ModuleSystemView openScript
 ```
+
+# Export GUI Scripts
+``` smalltalk
+ModuleSystemView removeFromSystem.
+ViProfile active createArchiveNamed: 'ModuleSystemView' inCategory: #'ModuleSystem-Scripts'.
+ViProfile active serializeIntoArchive
+```
