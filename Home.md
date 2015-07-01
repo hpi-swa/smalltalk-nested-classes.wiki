@@ -53,6 +53,9 @@ modulePath := 'modules', FileDirectory pathNameDelimiter, 'ModuleSystem'.
         ifFalse: [ self notify: 'Could not find ModuleSystem' ]]
     ifFalse: [ self notify: 'Could not find ModuleSystem repository' ].
 
+VivideLight useVivideDebugger: true.
+Preferences setPreference: #mouseOverForKeyboardFocus toValue: false.
+
 VivideLight open.
 ModuleSystemView merge.
 VivideLight openProfile: (VivideLight profiles second).
