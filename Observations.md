@@ -1,0 +1,2 @@
+- built a "copy from class" to quickly copy all methods from another Squeak class
+- how to migrate code? Browsing all reference classes from root or browsing all references to an imported class?
