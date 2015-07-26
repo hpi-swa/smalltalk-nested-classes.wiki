@@ -1,4 +1,4 @@
-# Example: Exporting `Morphic-*` Categories
+### Example: Exporting `Morphic-*` Categories
 ```smalltalk
 | path |
 path := FileList2 modalFolderSelector.
@@ -18,13 +18,12 @@ path ifNotNil: [
                 path createDirectory: categoryName, FileDirectory pathNameDelimiter, 'class' ].
             categoryDir createDirectory: c name.
             classDir := categoryDir directoryNamed: c name.
-                Transcript showln: c name.
             [ | def |
             classFile := categoryDir fileNamed: c name, '.st'.
             def := c classDefinitions first.
             classFile nextPutAll: def className, Character cr, Character tab.
             classFile nextPutAll: '< class >', Character cr, Character tab.
-            classFile nextPutAll: '^ ', def superclassName, ' subclass' ] ensure: [ classFile close ].
+            classFile nextPutAll: '^ ', def superclassName, ' subclassWithInstVars: ''', def instanceVariablesString, ''' classVars: ''', def classVariablesString, '''' ] ensure: [ classFile close ].
             
             c methodDict ifNotEmpty: [
                 | instanceDir |
@@ -45,7 +44,7 @@ path ifNotNil: [
          ]]]
 ```
 
-# Example: Exporting `Files-*` Categories
+### Example: Exporting `Files-*` Categories
 ```smalltalk
 | path |
 path := FileList2 modalFolderSelector.
@@ -54,7 +53,7 @@ path ifNotNil: [
             (c category startsWith: 'Files-') ifTrue: [
             | categoryName categoryDir classDir classFile |
             categoryName := ((c category copyFrom: 'Files-' size to: (c category size)) copyReplaceAll: ' ' with: '') copyReplaceAll: '-' with: ''.
-		categoryName ifEmpty: [1 halt].
+        categoryName ifEmpty: [1 halt].
             categoryDir := path directoryNamed: categoryName, FileDirectory pathNameDelimiter, 'class'.
             categoryDir exists ifFalse: [
                 | categoryFile |
@@ -71,7 +70,7 @@ path ifNotNil: [
             def := c classDefinitions first.
             classFile nextPutAll: def className, Character cr, Character tab.
             classFile nextPutAll: '< class >', Character cr, Character tab.
-            classFile nextPutAll: '^ ', def superclassName, ' subclass' ] ensure: [ classFile close ].
+            classFile nextPutAll: '^ ', def superclassName, ' subclassWithInstVars: ''', def instanceVariablesString, ''' classVars: ''', def classVariablesString, '''' ] ensure: [ classFile close ].
 
             c methodDict ifNotEmpty: [
                 | instanceDir |
@@ -79,7 +78,7 @@ path ifNotNil: [
                 instanceDir := classDir directoryNamed: 'instance'.
                 c methodDict valuesDo: [:method |
                     | file |
-			method selector = #/ ifFalse: [
+            method selector = #/ ifFalse: [
                     [ file := instanceDir fileNamed: (method selector copyReplaceAll: ':' with: '.'), '.st'.
                     file nextPutAll: method getSource ] ensure: [ file close ]] ]].
             c class methodDict ifNotEmpty: [
@@ -88,7 +87,7 @@ path ifNotNil: [
                 classSubDir := classDir directoryNamed: 'class'.
                 c class methodDict valuesDo: [:method |
                     | file |
-			  method selector = #/ ifFalse: [
+              method selector = #/ ifFalse: [
                     [ file := classSubDir fileNamed: (method selector copyReplaceAll: ':' with: '.'), '.st'.
                     file nextPutAll: method getSource ] ensure: [ file close ]] ]].
          ]]]
